@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<Events>
+	<Event id="buttonAction">
+		<Name>Button / Zigbee Action Received</Name>
+		<ConfigUI>
+			<Field id="deviceId" type="menu" defaultValue="">
+				<Label>Device:</Label>
+				<List class="self" method="actionDeviceList" dynamicReload="true"/>
+				<CallbackMethod>menuChanged</CallbackMethod>
+			</Field>
+			<Field id="actionName" type="menu" defaultValue="">
+				<Label>Action:</Label>
+				<List class="self" method="actionNameList" dynamicReload="true"/>
+			</Field>
+			<Field id="evNote" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Fires each time a remote, button or dial reports an action (e.g. single, double, hold), even if it is the same as last time.</Label>
+			</Field>
+		</ConfigUI>
+	</Event>
+	<Event id="batteryLow">
+		<Name>Battery Level Dropped Below</Name>
+		<ConfigUI>
+			<Field id="deviceId" type="menu" defaultValue="">
+				<Label>Device:</Label>
+				<List class="self" method="batteryDeviceList" dynamicReload="true"/>
+			</Field>
+			<Field id="threshold" type="textfield" defaultValue="20">
+				<Label>Percent:</Label>
+			</Field>
+			<Field id="batNote" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Fires once when the battery drops below this level, and again only after it has risen back above it. Works for any battery device found by discovery (Zigbee, Tasmota, ESPHome...).</Label>
+			</Field>
+		</ConfigUI>
+	</Event>
+	<Event id="firmwareUpdate">
+		<Name>Firmware Update</Name>
+		<ConfigUI>
+			<Field id="when" type="menu" defaultValue="available">
+				<Label>When:</Label>
+				<List>
+					<Option value="available">An update becomes available</Option>
+					<Option value="started">An update starts</Option>
+					<Option value="finished">An update finishes</Option>
+				</List>
+			</Field>
+			<Field id="zigbeeDevice" type="menu" defaultValue="">
+				<Label>Device:</Label>
+				<List class="self" method="firmwareEventDevices" dynamicReload="true"/>
+			</Field>
+			<Field id="fwNote" type="label" fontSize="small" fontColor="darkgray">
+				<Label>Updates are never installed automatically. Use the Zigbee: Install Firmware Update action when you are ready.</Label>
+			</Field>
+		</ConfigUI>
+	</Event>
+</Events>

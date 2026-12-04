@@ -1,0 +1,310 @@
+<?xml version="1.0"?>
+<Devices>
+
+	<Device type="relay" id="mqttSwitch">
+		<Name>MQTT Switch</Name>
+		<ConfigUI>
+			<Field id="mqttKey" type="textfield" hidden="true"/>
+			<Field id="component" type="textfield" hidden="true"/>
+			<Field id="config" type="textfield" hidden="true"/>
+			<Field id="discoveryTopic" type="textfield" hidden="true"/>
+			<Field id="SupportsStatusRequest" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="SupportsBatteryLevel" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="autoNote" type="label"><Label>Created and managed automatically by MQTT Discovery. Nothing to configure here.</Label></Field>
+		</ConfigUI>
+		<States>
+			<State id="available"><ValueType boolType="YesNo">Boolean</ValueType><TriggerLabel>Available</TriggerLabel><ControlPageLabel>Available</ControlPageLabel></State>
+			<State id="lastSeen"><ValueType>String</ValueType><TriggerLabel>Last Seen</TriggerLabel><ControlPageLabel>Last Seen</ControlPageLabel></State>
+			<State id="linkQuality"><ValueType>Integer</ValueType><TriggerLabel>Link Quality</TriggerLabel><ControlPageLabel>Link Quality</ControlPageLabel></State>
+			<State id="firmwareStatus"><ValueType>String</ValueType><TriggerLabel>Firmware Status</TriggerLabel><ControlPageLabel>Firmware Status</ControlPageLabel></State>
+			<State id="firmwareInstalled"><ValueType>String</ValueType><TriggerLabel>Firmware Installed</TriggerLabel><ControlPageLabel>Firmware Installed</ControlPageLabel></State>
+			<State id="firmwareLatest"><ValueType>String</ValueType><TriggerLabel>Firmware Latest</TriggerLabel><ControlPageLabel>Firmware Latest</ControlPageLabel></State>
+			<State id="rawValue"><ValueType>String</ValueType><TriggerLabel>Raw Value</TriggerLabel><ControlPageLabel>Raw Value</ControlPageLabel></State>
+			<State id="attributes"><ValueType>String</ValueType><TriggerLabel>Attributes (JSON)</TriggerLabel><ControlPageLabel>Attributes (JSON)</ControlPageLabel></State>
+		</States>
+	</Device>
+
+	<Device type="relay" id="mqttButton">
+		<Name>MQTT Button / Scene</Name>
+		<ConfigUI>
+			<Field id="mqttKey" type="textfield" hidden="true"/>
+			<Field id="component" type="textfield" hidden="true"/>
+			<Field id="config" type="textfield" hidden="true"/>
+			<Field id="discoveryTopic" type="textfield" hidden="true"/>
+			<Field id="SupportsStatusRequest" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="SupportsBatteryLevel" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="autoNote" type="label"><Label>Created and managed automatically by MQTT Discovery. Nothing to configure here.</Label></Field>
+		</ConfigUI>
+		<States>
+			<State id="available"><ValueType boolType="YesNo">Boolean</ValueType><TriggerLabel>Available</TriggerLabel><ControlPageLabel>Available</ControlPageLabel></State>
+			<State id="lastSeen"><ValueType>String</ValueType><TriggerLabel>Last Seen</TriggerLabel><ControlPageLabel>Last Seen</ControlPageLabel></State>
+			<State id="linkQuality"><ValueType>Integer</ValueType><TriggerLabel>Link Quality</TriggerLabel><ControlPageLabel>Link Quality</ControlPageLabel></State>
+			<State id="firmwareStatus"><ValueType>String</ValueType><TriggerLabel>Firmware Status</TriggerLabel><ControlPageLabel>Firmware Status</ControlPageLabel></State>
+			<State id="firmwareInstalled"><ValueType>String</ValueType><TriggerLabel>Firmware Installed</TriggerLabel><ControlPageLabel>Firmware Installed</ControlPageLabel></State>
+			<State id="firmwareLatest"><ValueType>String</ValueType><TriggerLabel>Firmware Latest</TriggerLabel><ControlPageLabel>Firmware Latest</ControlPageLabel></State>
+		</States>
+	</Device>
+
+	<Device type="relay" id="mqttLock">
+		<Name>MQTT Lock</Name>
+		<ConfigUI>
+			<Field id="mqttKey" type="textfield" hidden="true"/>
+			<Field id="component" type="textfield" hidden="true"/>
+			<Field id="config" type="textfield" hidden="true"/>
+			<Field id="discoveryTopic" type="textfield" hidden="true"/>
+			<Field id="SupportsStatusRequest" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="SupportsBatteryLevel" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="autoNote" type="label"><Label>Created and managed automatically by MQTT Discovery. Nothing to configure here.</Label></Field>
+		</ConfigUI>
+		<States>
+			<State id="available"><ValueType boolType="YesNo">Boolean</ValueType><TriggerLabel>Available</TriggerLabel><ControlPageLabel>Available</ControlPageLabel></State>
+			<State id="lastSeen"><ValueType>String</ValueType><TriggerLabel>Last Seen</TriggerLabel><ControlPageLabel>Last Seen</ControlPageLabel></State>
+			<State id="linkQuality"><ValueType>Integer</ValueType><TriggerLabel>Link Quality</TriggerLabel><ControlPageLabel>Link Quality</ControlPageLabel></State>
+			<State id="firmwareStatus"><ValueType>String</ValueType><TriggerLabel>Firmware Status</TriggerLabel><ControlPageLabel>Firmware Status</ControlPageLabel></State>
+			<State id="firmwareInstalled"><ValueType>String</ValueType><TriggerLabel>Firmware Installed</TriggerLabel><ControlPageLabel>Firmware Installed</ControlPageLabel></State>
+			<State id="firmwareLatest"><ValueType>String</ValueType><TriggerLabel>Firmware Latest</TriggerLabel><ControlPageLabel>Firmware Latest</ControlPageLabel></State>
+			<State id="lockState"><ValueType>String</ValueType><TriggerLabel>Lock State</TriggerLabel><ControlPageLabel>Lock State</ControlPageLabel></State>
+			<State id="attributes"><ValueType>String</ValueType><TriggerLabel>Attributes (JSON)</TriggerLabel><ControlPageLabel>Attributes (JSON)</ControlPageLabel></State>
+		</States>
+	</Device>
+
+	<Device type="dimmer" id="mqttDimmer">
+		<Name>MQTT Light (Dimmer)</Name>
+		<ConfigUI>
+			<Field id="SupportsColor" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="SupportsRGB" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="SupportsWhite" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="SupportsTwoWhiteLevels" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="SupportsWhiteTemperature" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="WhiteTemperatureMin" type="textfield" defaultValue="2000" hidden="true"/>
+			<Field id="WhiteTemperatureMax" type="textfield" defaultValue="6500" hidden="true"/>
+			<Field id="mqttKey" type="textfield" hidden="true"/>
+			<Field id="component" type="textfield" hidden="true"/>
+			<Field id="config" type="textfield" hidden="true"/>
+			<Field id="discoveryTopic" type="textfield" hidden="true"/>
+			<Field id="SupportsStatusRequest" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="SupportsBatteryLevel" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="autoNote" type="label"><Label>Created and managed automatically by MQTT Discovery. Nothing to configure here.</Label></Field>
+		</ConfigUI>
+		<States>
+			<State id="available"><ValueType boolType="YesNo">Boolean</ValueType><TriggerLabel>Available</TriggerLabel><ControlPageLabel>Available</ControlPageLabel></State>
+			<State id="lastSeen"><ValueType>String</ValueType><TriggerLabel>Last Seen</TriggerLabel><ControlPageLabel>Last Seen</ControlPageLabel></State>
+			<State id="linkQuality"><ValueType>Integer</ValueType><TriggerLabel>Link Quality</TriggerLabel><ControlPageLabel>Link Quality</ControlPageLabel></State>
+			<State id="firmwareStatus"><ValueType>String</ValueType><TriggerLabel>Firmware Status</TriggerLabel><ControlPageLabel>Firmware Status</ControlPageLabel></State>
+			<State id="firmwareInstalled"><ValueType>String</ValueType><TriggerLabel>Firmware Installed</TriggerLabel><ControlPageLabel>Firmware Installed</ControlPageLabel></State>
+			<State id="firmwareLatest"><ValueType>String</ValueType><TriggerLabel>Firmware Latest</TriggerLabel><ControlPageLabel>Firmware Latest</ControlPageLabel></State>
+			<State id="rawValue"><ValueType>String</ValueType><TriggerLabel>Raw Value</TriggerLabel><ControlPageLabel>Raw Value</ControlPageLabel></State>
+			<State id="attributes"><ValueType>String</ValueType><TriggerLabel>Attributes (JSON)</TriggerLabel><ControlPageLabel>Attributes (JSON)</ControlPageLabel></State>
+		</States>
+	</Device>
+
+	<Device type="dimmer" id="mqttCover">
+		<Name>MQTT Cover (position = brightness)</Name>
+		<ConfigUI>
+			<Field id="mqttKey" type="textfield" hidden="true"/>
+			<Field id="component" type="textfield" hidden="true"/>
+			<Field id="config" type="textfield" hidden="true"/>
+			<Field id="discoveryTopic" type="textfield" hidden="true"/>
+			<Field id="SupportsStatusRequest" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="SupportsBatteryLevel" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="autoNote" type="label"><Label>Created and managed automatically by MQTT Discovery. Nothing to configure here.</Label></Field>
+		</ConfigUI>
+		<States>
+			<State id="available"><ValueType boolType="YesNo">Boolean</ValueType><TriggerLabel>Available</TriggerLabel><ControlPageLabel>Available</ControlPageLabel></State>
+			<State id="lastSeen"><ValueType>String</ValueType><TriggerLabel>Last Seen</TriggerLabel><ControlPageLabel>Last Seen</ControlPageLabel></State>
+			<State id="linkQuality"><ValueType>Integer</ValueType><TriggerLabel>Link Quality</TriggerLabel><ControlPageLabel>Link Quality</ControlPageLabel></State>
+			<State id="firmwareStatus"><ValueType>String</ValueType><TriggerLabel>Firmware Status</TriggerLabel><ControlPageLabel>Firmware Status</ControlPageLabel></State>
+			<State id="firmwareInstalled"><ValueType>String</ValueType><TriggerLabel>Firmware Installed</TriggerLabel><ControlPageLabel>Firmware Installed</ControlPageLabel></State>
+			<State id="firmwareLatest"><ValueType>String</ValueType><TriggerLabel>Firmware Latest</TriggerLabel><ControlPageLabel>Firmware Latest</ControlPageLabel></State>
+			<State id="coverState"><ValueType>String</ValueType><TriggerLabel>Cover State</TriggerLabel><ControlPageLabel>Cover State</ControlPageLabel></State>
+			<State id="attributes"><ValueType>String</ValueType><TriggerLabel>Attributes (JSON)</TriggerLabel><ControlPageLabel>Attributes (JSON)</ControlPageLabel></State>
+		</States>
+	</Device>
+
+	<Device type="speedcontrol" id="mqttFan">
+		<Name>MQTT Fan</Name>
+		<ConfigUI>
+			<Field id="mqttKey" type="textfield" hidden="true"/>
+			<Field id="component" type="textfield" hidden="true"/>
+			<Field id="config" type="textfield" hidden="true"/>
+			<Field id="discoveryTopic" type="textfield" hidden="true"/>
+			<Field id="SupportsStatusRequest" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="SupportsBatteryLevel" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="autoNote" type="label"><Label>Created and managed automatically by MQTT Discovery. Nothing to configure here.</Label></Field>
+		</ConfigUI>
+		<States>
+			<State id="available"><ValueType boolType="YesNo">Boolean</ValueType><TriggerLabel>Available</TriggerLabel><ControlPageLabel>Available</ControlPageLabel></State>
+			<State id="lastSeen"><ValueType>String</ValueType><TriggerLabel>Last Seen</TriggerLabel><ControlPageLabel>Last Seen</ControlPageLabel></State>
+			<State id="linkQuality"><ValueType>Integer</ValueType><TriggerLabel>Link Quality</TriggerLabel><ControlPageLabel>Link Quality</ControlPageLabel></State>
+			<State id="firmwareStatus"><ValueType>String</ValueType><TriggerLabel>Firmware Status</TriggerLabel><ControlPageLabel>Firmware Status</ControlPageLabel></State>
+			<State id="firmwareInstalled"><ValueType>String</ValueType><TriggerLabel>Firmware Installed</TriggerLabel><ControlPageLabel>Firmware Installed</ControlPageLabel></State>
+			<State id="firmwareLatest"><ValueType>String</ValueType><TriggerLabel>Firmware Latest</TriggerLabel><ControlPageLabel>Firmware Latest</ControlPageLabel></State>
+			<State id="presetMode"><ValueType>String</ValueType><TriggerLabel>Preset Mode</TriggerLabel><ControlPageLabel>Preset Mode</ControlPageLabel></State>
+			<State id="attributes"><ValueType>String</ValueType><TriggerLabel>Attributes (JSON)</TriggerLabel><ControlPageLabel>Attributes (JSON)</ControlPageLabel></State>
+		</States>
+	</Device>
+
+	<Device type="sensor" id="mqttSensor">
+		<Name>MQTT Sensor</Name>
+		<ConfigUI>
+			<Field id="SupportsSensorValue" type="checkbox" defaultValue="true" hidden="true"/>
+			<Field id="SupportsOnState" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="mqttKey" type="textfield" hidden="true"/>
+			<Field id="component" type="textfield" hidden="true"/>
+			<Field id="config" type="textfield" hidden="true"/>
+			<Field id="discoveryTopic" type="textfield" hidden="true"/>
+			<Field id="SupportsStatusRequest" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="SupportsBatteryLevel" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="autoNote" type="label"><Label>Created and managed automatically by MQTT Discovery. Nothing to configure here.</Label></Field>
+		</ConfigUI>
+		<States>
+			<State id="available"><ValueType boolType="YesNo">Boolean</ValueType><TriggerLabel>Available</TriggerLabel><ControlPageLabel>Available</ControlPageLabel></State>
+			<State id="lastSeen"><ValueType>String</ValueType><TriggerLabel>Last Seen</TriggerLabel><ControlPageLabel>Last Seen</ControlPageLabel></State>
+			<State id="linkQuality"><ValueType>Integer</ValueType><TriggerLabel>Link Quality</TriggerLabel><ControlPageLabel>Link Quality</ControlPageLabel></State>
+			<State id="firmwareStatus"><ValueType>String</ValueType><TriggerLabel>Firmware Status</TriggerLabel><ControlPageLabel>Firmware Status</ControlPageLabel></State>
+			<State id="firmwareInstalled"><ValueType>String</ValueType><TriggerLabel>Firmware Installed</TriggerLabel><ControlPageLabel>Firmware Installed</ControlPageLabel></State>
+			<State id="firmwareLatest"><ValueType>String</ValueType><TriggerLabel>Firmware Latest</TriggerLabel><ControlPageLabel>Firmware Latest</ControlPageLabel></State>
+			<State id="lastAction"><ValueType>String</ValueType><TriggerLabel>Last Action</TriggerLabel><ControlPageLabel>Last Action</ControlPageLabel></State>
+			<State id="lastActionTime"><ValueType>String</ValueType><TriggerLabel>Last Action Time</TriggerLabel><ControlPageLabel>Last Action Time</ControlPageLabel></State>
+			<State id="actionDetail"><ValueType>String</ValueType><TriggerLabel>Action Detail (JSON)</TriggerLabel><ControlPageLabel>Action Detail (JSON)</ControlPageLabel></State>
+			<State id="actionStep"><ValueType>Number</ValueType><TriggerLabel>Action Step</TriggerLabel><ControlPageLabel>Action Step</ControlPageLabel></State>
+			<State id="rawValue"><ValueType>String</ValueType><TriggerLabel>Raw Value</TriggerLabel><ControlPageLabel>Raw Value</ControlPageLabel></State>
+			<State id="attributes"><ValueType>String</ValueType><TriggerLabel>Attributes (JSON)</TriggerLabel><ControlPageLabel>Attributes (JSON)</ControlPageLabel></State>
+		</States>
+	</Device>
+
+	<Device type="sensor" id="mqttBinarySensor">
+		<Name>MQTT Binary Sensor</Name>
+		<ConfigUI>
+			<Field id="SupportsSensorValue" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="SupportsOnState" type="checkbox" defaultValue="true" hidden="true"/>
+			<Field id="mqttKey" type="textfield" hidden="true"/>
+			<Field id="component" type="textfield" hidden="true"/>
+			<Field id="config" type="textfield" hidden="true"/>
+			<Field id="discoveryTopic" type="textfield" hidden="true"/>
+			<Field id="SupportsStatusRequest" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="SupportsBatteryLevel" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="autoNote" type="label"><Label>Created and managed automatically by MQTT Discovery. Nothing to configure here.</Label></Field>
+		</ConfigUI>
+		<States>
+			<State id="available"><ValueType boolType="YesNo">Boolean</ValueType><TriggerLabel>Available</TriggerLabel><ControlPageLabel>Available</ControlPageLabel></State>
+			<State id="lastSeen"><ValueType>String</ValueType><TriggerLabel>Last Seen</TriggerLabel><ControlPageLabel>Last Seen</ControlPageLabel></State>
+			<State id="linkQuality"><ValueType>Integer</ValueType><TriggerLabel>Link Quality</TriggerLabel><ControlPageLabel>Link Quality</ControlPageLabel></State>
+			<State id="firmwareStatus"><ValueType>String</ValueType><TriggerLabel>Firmware Status</TriggerLabel><ControlPageLabel>Firmware Status</ControlPageLabel></State>
+			<State id="firmwareInstalled"><ValueType>String</ValueType><TriggerLabel>Firmware Installed</TriggerLabel><ControlPageLabel>Firmware Installed</ControlPageLabel></State>
+			<State id="firmwareLatest"><ValueType>String</ValueType><TriggerLabel>Firmware Latest</TriggerLabel><ControlPageLabel>Firmware Latest</ControlPageLabel></State>
+			<State id="rawValue"><ValueType>String</ValueType><TriggerLabel>Raw Value</TriggerLabel><ControlPageLabel>Raw Value</ControlPageLabel></State>
+			<State id="attributes"><ValueType>String</ValueType><TriggerLabel>Attributes (JSON)</TriggerLabel><ControlPageLabel>Attributes (JSON)</ControlPageLabel></State>
+		</States>
+	</Device>
+
+	<Device type="thermostat" id="mqttClimate">
+		<Name>MQTT Climate (Thermostat)</Name>
+		<ConfigUI>
+			<Field id="NumTemperatureInputs" type="textfield" defaultValue="1" hidden="true"/>
+			<Field id="NumHumidityInputs" type="textfield" defaultValue="0" hidden="true"/>
+			<Field id="SupportsHeatSetpoint" type="checkbox" defaultValue="true" hidden="true"/>
+			<Field id="SupportsCoolSetpoint" type="checkbox" defaultValue="true" hidden="true"/>
+			<Field id="SupportsHvacOperationMode" type="checkbox" defaultValue="true" hidden="true"/>
+			<Field id="SupportsHvacFanMode" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="ShowCoolHeatEquipmentStateUI" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="mqttKey" type="textfield" hidden="true"/>
+			<Field id="component" type="textfield" hidden="true"/>
+			<Field id="config" type="textfield" hidden="true"/>
+			<Field id="discoveryTopic" type="textfield" hidden="true"/>
+			<Field id="SupportsStatusRequest" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="SupportsBatteryLevel" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="autoNote" type="label"><Label>Created and managed automatically by MQTT Discovery. Nothing to configure here.</Label></Field>
+		</ConfigUI>
+		<States>
+			<State id="available"><ValueType boolType="YesNo">Boolean</ValueType><TriggerLabel>Available</TriggerLabel><ControlPageLabel>Available</ControlPageLabel></State>
+			<State id="lastSeen"><ValueType>String</ValueType><TriggerLabel>Last Seen</TriggerLabel><ControlPageLabel>Last Seen</ControlPageLabel></State>
+			<State id="linkQuality"><ValueType>Integer</ValueType><TriggerLabel>Link Quality</TriggerLabel><ControlPageLabel>Link Quality</ControlPageLabel></State>
+			<State id="firmwareStatus"><ValueType>String</ValueType><TriggerLabel>Firmware Status</TriggerLabel><ControlPageLabel>Firmware Status</ControlPageLabel></State>
+			<State id="firmwareInstalled"><ValueType>String</ValueType><TriggerLabel>Firmware Installed</TriggerLabel><ControlPageLabel>Firmware Installed</ControlPageLabel></State>
+			<State id="firmwareLatest"><ValueType>String</ValueType><TriggerLabel>Firmware Latest</TriggerLabel><ControlPageLabel>Firmware Latest</ControlPageLabel></State>
+			<State id="hvacAction"><ValueType>String</ValueType><TriggerLabel>HVAC Action</TriggerLabel><ControlPageLabel>HVAC Action</ControlPageLabel></State>
+			<State id="attributes"><ValueType>String</ValueType><TriggerLabel>Attributes (JSON)</TriggerLabel><ControlPageLabel>Attributes (JSON)</ControlPageLabel></State>
+		</States>
+	</Device>
+
+	<Device type="custom" id="mqttControl">
+		<Name>MQTT Number / Select / Text</Name>
+		<ConfigUI>
+			<Field id="mqttKey" type="textfield" hidden="true"/>
+			<Field id="component" type="textfield" hidden="true"/>
+			<Field id="config" type="textfield" hidden="true"/>
+			<Field id="discoveryTopic" type="textfield" hidden="true"/>
+			<Field id="SupportsStatusRequest" type="checkbox" defaultValue="false" hidden="true"/>
+			<Field id="autoNote" type="label"><Label>Created and managed automatically by MQTT Discovery. Nothing to configure here.</Label></Field>
+		</ConfigUI>
+		<States>
+			<State id="value"><ValueType>String</ValueType><TriggerLabel>Value</TriggerLabel><ControlPageLabel>Value</ControlPageLabel></State>
+			<State id="numberValue"><ValueType>Number</ValueType><TriggerLabel>Number Value</TriggerLabel><ControlPageLabel>Number Value</ControlPageLabel></State>
+			<State id="available"><ValueType boolType="YesNo">Boolean</ValueType><TriggerLabel>Available</TriggerLabel><ControlPageLabel>Available</ControlPageLabel></State>
+			<State id="attributes"><ValueType>String</ValueType><TriggerLabel>Attributes (JSON)</TriggerLabel><ControlPageLabel>Attributes (JSON)</ControlPageLabel></State>
+		</States>
+		<UiDisplayStateId>value</UiDisplayStateId>
+	</Device>
+
+	<Device type="custom" id="mqttRaw">
+		<Name>MQTT Raw Topic</Name>
+		<ConfigUI>
+			<Field id="stateTopic" type="textfield"><Label>State Topic:</Label></Field>
+			<Field id="valueTemplate" type="textfield"><Label>Value Template:</Label></Field>
+			<Field id="templateNote" type="label" fontSize="small" fontColor="darkgray"><Label>Optional Jinja2, e.g. {{ value_json.temperature }}</Label></Field>
+			<Field id="commandTopic" type="textfield"><Label>Command Topic:</Label></Field>
+			<Field id="retain" type="checkbox" defaultValue="false"><Label>Retain Commands:</Label></Field>
+		</ConfigUI>
+		<States>
+			<State id="payload"><ValueType>String</ValueType><TriggerLabel>Payload</TriggerLabel><ControlPageLabel>Payload</ControlPageLabel></State>
+			<State id="topic"><ValueType>String</ValueType><TriggerLabel>Topic</TriggerLabel><ControlPageLabel>Topic</ControlPageLabel></State>
+			<State id="available"><ValueType boolType="YesNo">Boolean</ValueType><TriggerLabel>Available</TriggerLabel><ControlPageLabel>Available</ControlPageLabel></State>
+		</States>
+		<UiDisplayStateId>payload</UiDisplayStateId>
+	</Device>
+
+	<Device type="custom" id="mqttExporter">
+		<Name>Indigo to MQTT Exporter</Name>
+		<ConfigUI>
+			<Field id="exportNote" type="label"><Label>Choose which Indigo devices and action groups to publish to MQTT. They appear automatically in Home Assistant and any other discovery-aware system. Devices created by this plugin are never exported.</Label></Field>
+			<Field id="exportDevices" type="list" rows="14">
+				<Label>Devices:</Label>
+				<List class="self" method="exportableDevices"/>
+			</Field>
+			<Field id="exportActionGroups" type="list" rows="8">
+				<Label>Action Groups (as buttons):</Label>
+				<List class="indigo.actionGroups"/>
+			</Field>
+		</ConfigUI>
+		<States>
+			<State id="status"><ValueType>String</ValueType><TriggerLabel>Status</TriggerLabel><ControlPageLabel>Status</ControlPageLabel></State>
+		</States>
+		<UiDisplayStateId>status</UiDisplayStateId>
+	</Device>
+
+	<Device type="custom" id="mqttZ2MBridge">
+		<Name>Zigbee2MQTT Bridge</Name>
+		<ConfigUI>
+			<Field id="baseTopic" type="textfield" hidden="true"/>
+			<Field id="bridgeNote" type="label"><Label>Created automatically when Zigbee2MQTT is detected. Shows bridge status and lets you open Zigbee pairing from Indigo.</Label></Field>
+		</ConfigUI>
+		<States>
+			<State id="status"><ValueType>String</ValueType><TriggerLabel>Bridge Status</TriggerLabel><ControlPageLabel>Bridge Status</ControlPageLabel></State>
+			<State id="process"><ValueType>String</ValueType><TriggerLabel>Managed Process</TriggerLabel><ControlPageLabel>Managed Process</ControlPageLabel></State>
+			<State id="version"><ValueType>String</ValueType><TriggerLabel>Version</TriggerLabel><ControlPageLabel>Version</ControlPageLabel></State>
+			<State id="coordinator"><ValueType>String</ValueType><TriggerLabel>Coordinator</TriggerLabel><ControlPageLabel>Coordinator</ControlPageLabel></State>
+			<State id="deviceCount"><ValueType>Integer</ValueType><TriggerLabel>Device Count</TriggerLabel><ControlPageLabel>Device Count</ControlPageLabel></State>
+			<State id="permitJoin"><ValueType boolType="YesNo">Boolean</ValueType><TriggerLabel>Pairing Open</TriggerLabel><ControlPageLabel>Pairing Open</ControlPageLabel></State>
+			<State id="lastJoined"><ValueType>String</ValueType><TriggerLabel>Last Joined Device</TriggerLabel><ControlPageLabel>Last Joined Device</ControlPageLabel></State>
+			<State id="lastEvent"><ValueType>String</ValueType><TriggerLabel>Last Event</TriggerLabel><ControlPageLabel>Last Event</ControlPageLabel></State>
+			<State id="updatesAvailable"><ValueType>Integer</ValueType><TriggerLabel>Updates Available</TriggerLabel><ControlPageLabel>Updates Available</ControlPageLabel></State>
+			<State id="updateList"><ValueType>String</ValueType><TriggerLabel>Update List</TriggerLabel><ControlPageLabel>Update List</ControlPageLabel></State>
+			<State id="lastBackup"><ValueType>String</ValueType><TriggerLabel>Last Backup</TriggerLabel><ControlPageLabel>Last Backup</ControlPageLabel></State>
+			<State id="latestVersion"><ValueType>String</ValueType><TriggerLabel>Latest Version</TriggerLabel><ControlPageLabel>Latest Version</ControlPageLabel></State>
+			<State id="updateAvailable"><ValueType boolType="YesNo">Boolean</ValueType><TriggerLabel>Update Available</TriggerLabel><ControlPageLabel>Update Available</ControlPageLabel></State>
+		</States>
+		<UiDisplayStateId>status</UiDisplayStateId>
+	</Device>
+
+</Devices>

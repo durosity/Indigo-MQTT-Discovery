@@ -1,0 +1,43 @@
+name: Hardware report
+description: Tell me what works (or doesn't) with real devices
+title: "[Hardware] "
+labels: ["hardware-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing! The plugin was built against a simulator, so real-device reports are the most useful thing you can send.
+        Run `python3 tools/mqtt_probe.py --host <broker> --seconds 30 --redact` and attach the file. Credentials and network keys are always removed; `--redact` also hides device names and addresses.
+  - type: input
+    id: plugin_version
+    attributes:
+      label: Plugin version
+    validations:
+      required: true
+  - type: input
+    id: devices
+    attributes:
+      label: Device make and model
+      description: For example "IKEA E1743 remote" or "Sonoff S31 (Tasmota)".
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Works fully
+        - Works, with problems
+        - Doesn't work
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: What happened
+      description: Which Indigo devices appeared, what was missing or wrong.
+  - type: textarea
+    id: probe
+    attributes:
+      label: Probe output
+      render: json

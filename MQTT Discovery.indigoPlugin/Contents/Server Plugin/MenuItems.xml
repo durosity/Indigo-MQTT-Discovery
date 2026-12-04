@@ -1,0 +1,127 @@
+<?xml version="1.0"?>
+<MenuItems>
+	<MenuItem id="reconnect">
+		<Name>Reconnect to Broker</Name>
+		<CallbackMethod>menuReconnect</CallbackMethod>
+	</MenuItem>
+	<MenuItem id="rescan">
+		<Name>Re-scan Discovery Topics</Name>
+		<CallbackMethod>menuRescan</CallbackMethod>
+	</MenuItem>
+	<MenuItem id="republish">
+		<Name>Re-publish Exported Devices</Name>
+		<CallbackMethod>menuRepublishExports</CallbackMethod>
+	</MenuItem>
+	<MenuItem id="s1">
+		<Name>-</Name>
+	</MenuItem>
+	<MenuItem id="demoStart">
+		<Name>Demo: Publish Virtual Test Device</Name>
+		<CallbackMethod>menuStartDemo</CallbackMethod>
+	</MenuItem>
+	<MenuItem id="demoStop">
+		<Name>Demo: Remove Virtual Test Device</Name>
+		<CallbackMethod>menuStopDemo</CallbackMethod>
+	</MenuItem>
+	<MenuItem id="demoOff">
+		<Name>Demo: Simulate Device Offline</Name>
+		<CallbackMethod>menuDemoOffline</CallbackMethod>
+	</MenuItem>
+	<MenuItem id="demoOn">
+		<Name>Demo: Simulate Device Online</Name>
+		<CallbackMethod>menuDemoOnline</CallbackMethod>
+	</MenuItem>
+	<MenuItem id="batteries">
+		<Name>Show Battery Levels</Name>
+		<CallbackMethod>menuShowBatteries</CallbackMethod>
+	</MenuItem>
+	<MenuItem id="sz">
+		<Name>-</Name>
+	</MenuItem>
+	<MenuItem id="zPermit">
+		<Name>Zigbee: Open Pairing (4 min)</Name>
+		<CallbackMethod>menuPermitJoin</CallbackMethod>
+	</MenuItem>
+	<MenuItem id="zStopPermit">
+		<Name>Zigbee: Close Pairing</Name>
+		<CallbackMethod>menuStopPermitJoin</CallbackMethod>
+	</MenuItem>
+	<MenuItem id="zInstall">
+		<Name>Zigbee2MQTT: Install / Update</Name>
+		<CallbackMethod>menuZ2MInstall</CallbackMethod>
+	</MenuItem>
+	<MenuItem id="zStart">
+		<Name>Zigbee2MQTT: Start</Name>
+		<CallbackMethod>menuZ2MStart</CallbackMethod>
+	</MenuItem>
+	<MenuItem id="zStop">
+		<Name>Zigbee2MQTT: Stop</Name>
+		<CallbackMethod>menuZ2MStop</CallbackMethod>
+	</MenuItem>
+	<MenuItem id="zRestart">
+		<Name>Zigbee2MQTT: Restart</Name>
+		<CallbackMethod>menuZ2MRestart</CallbackMethod>
+	</MenuItem>
+	<MenuItem id="zBackup">
+		<Name>Zigbee2MQTT: Back Up Now</Name>
+		<CallbackMethod>menuZ2MBackup</CallbackMethod>
+	</MenuItem>
+	<MenuItem id="zRestore">
+		<Name>Zigbee2MQTT: Restore Backup...</Name>
+		<CallbackMethod>menuZ2MRestore</CallbackMethod>
+		<ButtonTitle>Restore</ButtonTitle>
+		<ConfigUI>
+			<Field id="restoreNote" type="label"><Label>Replaces the Zigbee2MQTT data (paired devices, network settings) with the chosen backup. The current data is kept in a "before-restore" folder first. Only works when Zigbee2MQTT runs inside this plugin.</Label></Field>
+			<Field id="backupFile" type="menu"><Label>Backup:</Label><List class="self" method="backupList" dynamicReload="true"/></Field>
+			<Field id="confirm" type="checkbox" defaultValue="false"><Label>I understand:</Label><Description>Zigbee2MQTT will restart</Description></Field>
+		</ConfigUI>
+	</MenuItem>
+	<MenuItem id="zShowBackups">
+		<Name>Zigbee2MQTT: Show Backups in Finder</Name>
+		<CallbackMethod>menuZ2MShowBackups</CallbackMethod>
+	</MenuItem>
+	<MenuItem id="zCheckUpdate">
+		<Name>Zigbee2MQTT: Check for Updates</Name>
+		<CallbackMethod>menuZ2MCheckUpdate</CallbackMethod>
+	</MenuItem>
+	<MenuItem id="zDevices">
+		<Name>Zigbee2MQTT: Show Zigbee Devices</Name>
+		<CallbackMethod>menuZ2MDevices</CallbackMethod>
+	</MenuItem>
+	<MenuItem id="zIgnore">
+		<Name>Zigbee2MQTT: Ignored Devices...</Name>
+		<CallbackMethod>menuZ2MIgnore</CallbackMethod>
+		<ButtonTitle>Save</ButtonTitle>
+		<ConfigUI>
+			<Field id="ignoreNote" type="label"><Label>Ticked Zigbee devices are not turned into Indigo devices when they are discovered. Existing Indigo devices are left alone.</Label></Field>
+			<Field id="ignoredDevices" type="list" rows="14"><Label>Ignore:</Label><List class="self" method="z2mIgnoreChoices"/></Field>
+		</ConfigUI>
+	</MenuItem>
+	<MenuItem id="zFwCheck">
+		<Name>Zigbee2MQTT: Check for Firmware Updates</Name>
+		<CallbackMethod>menuFirmwareCheck</CallbackMethod>
+	</MenuItem>
+	<MenuItem id="zFwShow">
+		<Name>Zigbee2MQTT: Show Firmware Status</Name>
+		<CallbackMethod>menuFirmwareShow</CallbackMethod>
+	</MenuItem>
+	<MenuItem id="zFwDiag">
+		<Name>Zigbee2MQTT: Log Firmware Entities (diagnostic)</Name>
+		<CallbackMethod>menuFirmwareDiag</CallbackMethod>
+	</MenuItem>
+	<MenuItem id="zFront">
+		<Name>Zigbee2MQTT: Open Web Interface</Name>
+		<CallbackMethod>menuZ2MFrontend</CallbackMethod>
+	</MenuItem>
+	<MenuItem id="zStatus">
+		<Name>Zigbee2MQTT: Show Status</Name>
+		<CallbackMethod>menuZ2MStatus</CallbackMethod>
+	</MenuItem>
+	<MenuItem id="s2">
+		<Name>-</Name>
+	</MenuItem>
+	<MenuItem id="toggleDebug">
+		<Name>Toggle Debug Logging</Name>
+		<CallbackMethod>menuToggleDebug</CallbackMethod>
+	</MenuItem>
+</MenuItems>

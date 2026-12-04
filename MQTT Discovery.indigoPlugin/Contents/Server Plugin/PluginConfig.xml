@@ -1,0 +1,207 @@
+<?xml version="1.0"?>
+<PluginConfig>
+	<SupportURL>https://github.com/durosity/Indigo-MQTT-Discovery</SupportURL>
+	<Field id="brokerHost" type="textfield" defaultValue="localhost">
+		<Label>Broker Host:</Label>
+	</Field>
+	<Field id="brokerPort" type="textfield" defaultValue="1883">
+		<Label>Port:</Label>
+	</Field>
+	<Field id="brokerUsername" type="textfield">
+		<Label>Username:</Label>
+	</Field>
+	<Field id="brokerPassword" type="textfield" secure="true">
+		<Label>Password:</Label>
+	</Field>
+	<Field id="useTLS" type="checkbox" defaultValue="false">
+		<Label>Use TLS:</Label>
+	</Field>
+	<Field id="mqttProtocol" type="menu" defaultValue="4">
+		<Label>MQTT Version:</Label>
+		<List>
+			<Option value="4">3.1.1 (most brokers)</Option>
+			<Option value="5">5.0</Option>
+			<Option value="3">3.1</Option>
+		</List>
+	</Field>
+	<Field id="mqttClientId" type="textfield" defaultValue="indigo-mqtt-discovery">
+		<Label>Client ID:</Label>
+	</Field>
+	<Field id="mqttNote" type="label" fontSize="small" fontColor="darkgray">
+		<Label>Change the client ID if you run more than one Indigo server against the same broker.</Label>
+	</Field>
+	<Field id="s1" type="separator"/>
+	<Field id="discoveryPrefix" type="textfield" defaultValue="homeassistant">
+		<Label>Discovery Prefix:</Label>
+	</Field>
+	<Field id="n1" type="label" fontSize="small" fontColor="darkgray">
+		<Label>Leave as "homeassistant" unless you changed it in Zigbee2MQTT, Tasmota, etc.</Label>
+	</Field>
+	<Field id="folderName" type="textfield" defaultValue="MQTT Discovery">
+		<Label>Device Folder:</Label>
+	</Field>
+	<Field id="n2" type="label" fontSize="small" fontColor="darkgray">
+		<Label>Auto-created devices go in this folder. Leave blank for none.</Label>
+	</Field>
+	<Field id="skipDisabled" type="checkbox" defaultValue="true">
+		<Label>Skip Disabled Entities:</Label>
+	</Field>
+	<Field id="n3" type="label" fontSize="small" fontColor="darkgray">
+		<Label>Ignore entities the publisher marks as disabled by default.</Label>
+	</Field>
+	<Field id="skipDiagnostic" type="checkbox" defaultValue="false">
+		<Label>Skip Diagnostic Entities:</Label>
+	</Field>
+	<Field id="n4" type="label" fontSize="small" fontColor="darkgray">
+		<Label>Ignore diagnostic entities (signal strength, firmware, etc.).</Label>
+	</Field>
+	<Field id="batteryMerge" type="checkbox" defaultValue="true">
+		<Label>Battery on Main Device:</Label>
+		<Description>Show battery level on the device's main Indigo device</Description>
+	</Field>
+	<Field id="batNote2" type="label" fontSize="small" fontColor="darkgray">
+		<Label>Copies each battery sensor's level onto the sensor/switch/light of the same physical device as Indigo's built-in battery level, so battery lists, triggers and plugins see it. The separate battery sensor is kept.</Label>
+	</Field>
+	<Field id="useSubtypes" type="checkbox" defaultValue="true">
+		<Label>Device Subtypes:</Label>
+		<Description>Mark motion, door/window, temperature, blind... devices with Indigo subtypes</Description>
+	</Field>
+	<Field id="deleteRemoved" type="checkbox" defaultValue="false">
+		<Label>Delete Removed Entities:</Label>
+	</Field>
+	<Field id="n5" type="label" fontSize="small" fontColor="darkgray">
+		<Label>Delete the Indigo device when its discovery config is cleared. Off = keep and mark unavailable.</Label>
+	</Field>
+	<Field id="convertToFahrenheit" type="checkbox" defaultValue="false">
+		<Label>Indigo Uses Fahrenheit:</Label>
+	</Field>
+	<Field id="n6" type="label" fontSize="small" fontColor="darkgray">
+		<Label>Convert temperatures to/from Fahrenheit (thermostats and temperature sensors).</Label>
+	</Field>
+	<Field id="s2" type="separator"/>
+	<Field id="exportBaseTopic" type="textfield" defaultValue="indigo">
+		<Label>Export Base Topic:</Label>
+	</Field>
+	<Field id="exportRetain" type="checkbox" defaultValue="true">
+		<Label>Retain Exported Data:</Label>
+	</Field>
+	<Field id="n7" type="label" fontSize="small" fontColor="darkgray">
+		<Label>Used by the Indigo to MQTT Exporter device. Availability is published to BASE/status.</Label>
+	</Field>
+	<Field id="sz" type="separator"/>
+	<Field id="z2mMode" type="menu" defaultValue="external">
+		<Label>Zigbee2MQTT:</Label>
+		<List>
+			<Option value="off">Off</Option>
+			<Option value="external">Use an existing Zigbee2MQTT (Docker, Pi, etc.)</Option>
+			<Option value="managed">Run Zigbee2MQTT inside this plugin</Option>
+		</List>
+	</Field>
+	<Field id="z2mBaseTopic" type="textfield" defaultValue="zigbee2mqtt">
+		<Label>Z2M Base Topic:</Label>
+	</Field>
+	<Field id="z2mExtraBases" type="textfield">
+		<Label>More Zigbee2MQTT Base Topics:</Label>
+	</Field>
+	<Field id="zn1c" type="label" fontSize="small" fontColor="darkgray">
+		<Label>Optional. For a second Zigbee network (another coordinator), enter its base topic, e.g. zigbee2mqtt2. Separate several with commas. Each gets its own bridge device.</Label>
+	</Field>
+	<Field id="skipZ2MBridge" type="checkbox" defaultValue="true">
+		<Label>Skip Bridge Entities:</Label>
+	</Field>
+	<Field id="zn1" type="label" fontSize="small" fontColor="darkgray">
+		<Label>Hide Zigbee2MQTT's own bridge entities; the plugin's Zigbee2MQTT Bridge device replaces them.</Label>
+	</Field>
+	<Field id="z2mBackupSchedule" type="menu" defaultValue="daily">
+		<Label>Automatic Backups:</Label>
+		<List>
+			<Option value="off">Off</Option>
+			<Option value="daily">Daily</Option>
+			<Option value="weekly">Weekly</Option>
+		</List>
+	</Field>
+	<Field id="z2mBackupKeep" type="textfield" defaultValue="14">
+		<Label>Backups to Keep:</Label>
+	</Field>
+	<Field id="z2mBackupCopyFolder" type="textfield">
+		<Label>Also Copy Backups To:</Label>
+	</Field>
+	<Field id="zn1b" type="label" fontSize="small" fontColor="darkgray">
+		<Label>Backups hold your paired Zigbee devices and network key - the thing you can't easily recreate. Point the copy folder at a NAS or another drive. A safety backup is always taken before updating Zigbee2MQTT.</Label>
+	</Field>
+	<Field id="zn2" type="label" fontSize="small" fontColor="darkgray" visibleBindingId="z2mMode" visibleBindingValue="managed">
+		<Label>Managed mode needs Node.js 20 or newer (for example: brew install node@22). Use Menu > Plugins > MQTT Discovery > Zigbee2MQTT: Install / Update.</Label>
+	</Field>
+	<Field id="z2mSerialPort" type="textfield" visibleBindingId="z2mMode" visibleBindingValue="managed">
+		<Label>Adapter Port:</Label>
+	</Field>
+	<Field id="zn3" type="label" fontSize="small" fontColor="darkgray" visibleBindingId="z2mMode" visibleBindingValue="managed">
+		<Label>USB path such as /dev/cu.usbserial-XXXX, or a network adapter such as tcp://192.168.1.50:6638. Leave blank to auto-detect.</Label>
+	</Field>
+	<Field id="z2mAdapter" type="menu" defaultValue="auto" visibleBindingId="z2mMode" visibleBindingValue="managed">
+		<Label>Adapter Type:</Label>
+		<List>
+			<Option value="auto">Auto-detect</Option>
+			<Option value="zstack">zstack (Texas Instruments CC2652 / CC1352)</Option>
+			<Option value="ember">ember (Silicon Labs EFR32, e.g. Sonoff ZBDongle-E)</Option>
+			<Option value="deconz">deconz (ConBee / RaspBee)</Option>
+			<Option value="zigate">zigate</Option>
+			<Option value="zboss">zboss (nRF52840)</Option>
+		</List>
+	</Field>
+	<Field id="z2mBaudrate" type="textfield" visibleBindingId="z2mMode" visibleBindingValue="managed">
+		<Label>Baud Rate:</Label>
+	</Field>
+	<Field id="z2mChannel" type="textfield" defaultValue="11" visibleBindingId="z2mMode" visibleBindingValue="managed">
+		<Label>Zigbee Channel:</Label>
+	</Field>
+	<Field id="zn4" type="label" fontSize="small" fontColor="darkgray" visibleBindingId="z2mMode" visibleBindingValue="managed">
+		<Label>Set before the first start. Changing it later means re-pairing every device.</Label>
+	</Field>
+	<Field id="z2mNodePath" type="textfield" visibleBindingId="z2mMode" visibleBindingValue="managed">
+		<Label>Node.js Path:</Label>
+	</Field>
+	<Field id="zn5" type="label" fontSize="small" fontColor="darkgray" visibleBindingId="z2mMode" visibleBindingValue="managed">
+		<Label>Optional. Leave blank to auto-detect.</Label>
+	</Field>
+	<Field id="z2mFrontend" type="checkbox" defaultValue="true" visibleBindingId="z2mMode" visibleBindingValue="managed">
+		<Label>Web Interface:</Label>
+	</Field>
+	<Field id="z2mFrontendPort" type="textfield" defaultValue="8080" visibleBindingId="z2mMode" visibleBindingValue="managed">
+		<Label>Web Interface Port:</Label>
+	</Field>
+	<Field id="z2mFrontendNetwork" type="checkbox" defaultValue="false" visibleBindingId="z2mMode" visibleBindingValue="managed">
+		<Label>Allow Network Access:</Label>
+	</Field>
+	<Field id="zn6" type="label" fontSize="small" fontColor="darkgray" visibleBindingId="z2mMode" visibleBindingValue="managed">
+		<Label>Off = only reachable from this Mac. The Zigbee2MQTT web interface has no password by default.</Label>
+	</Field>
+	<Field id="z2mAvailability" type="checkbox" defaultValue="true" visibleBindingId="z2mMode" visibleBindingValue="managed">
+		<Label>Device Availability:</Label>
+	</Field>
+	<Field id="z2mAutoStart" type="checkbox" defaultValue="true" visibleBindingId="z2mMode" visibleBindingValue="managed">
+		<Label>Start With Indigo:</Label>
+	</Field>
+	<Field id="z2mVerbose" type="checkbox" defaultValue="false" visibleBindingId="z2mMode" visibleBindingValue="managed">
+		<Label>Verbose Z2M Log:</Label>
+	</Field>
+	<Field id="z2mFolder" type="textfield" visibleBindingId="z2mMode" visibleBindingValue="managed">
+		<Label>Install Folder:</Label>
+	</Field>
+	<Field id="s3" type="separator"/>
+	<Field id="logLevel" type="menu" defaultValue="info">
+		<Label>Log Level:</Label>
+		<List>
+			<Option value="warning">Warnings and errors only</Option>
+			<Option value="info">Normal</Option>
+			<Option value="debug">Debug</Option>
+		</List>
+	</Field>
+	<Field id="logMqtt" type="checkbox" defaultValue="false">
+		<Label>Log MQTT Messages:</Label>
+		<Description>Log every incoming MQTT message (very chatty - for troubleshooting)</Description>
+	</Field>
+	<Field id="showDebug" type="checkbox" defaultValue="false">
+		<Label>Debug Logging:</Label>
+	</Field>
+</PluginConfig>

@@ -1,0 +1,114 @@
+<?xml version="1.0"?>
+<Actions>
+	<Action id="publishMessage" deviceFilter="">
+		<Name>Publish MQTT Message</Name>
+		<CallbackMethod>actionPublish</CallbackMethod>
+		<ConfigUI>
+			<Field id="topic" type="textfield"><Label>Topic:</Label></Field>
+			<Field id="payload" type="textfield"><Label>Payload:</Label></Field>
+			<Field id="retain" type="checkbox" defaultValue="false"><Label>Retain:</Label></Field>
+			<Field id="subNote" type="label" fontSize="small" fontColor="darkgray"><Label>Supports %%v:12345%% variable and %%d:12345:state%% device substitution.</Label></Field>
+		</ConfigUI>
+	</Action>
+	<Action id="publishToDevice" deviceFilter="self.mqttRaw">
+		<Name>Publish to Raw Topic Device</Name>
+		<CallbackMethod>actionPublishToDevice</CallbackMethod>
+		<ConfigUI>
+			<Field id="payload" type="textfield"><Label>Payload:</Label></Field>
+		</ConfigUI>
+	</Action>
+	<Action id="coverStop" deviceFilter="self.mqttCover">
+		<Name>Cover: Stop</Name>
+		<CallbackMethod>actionCoverStop</CallbackMethod>
+	</Action>
+	<Action id="lockOpen" deviceFilter="self.mqttLock">
+		<Name>Lock: Open Latch</Name>
+		<CallbackMethod>actionLockOpen</CallbackMethod>
+	</Action>
+	<Action id="fanPreset" deviceFilter="self.mqttFan">
+		<Name>Fan: Set Preset Mode</Name>
+		<CallbackMethod>actionFanPreset</CallbackMethod>
+		<ConfigUI>
+			<Field id="preset" type="menu"><Label>Preset:</Label><List class="self" method="presetList" dynamicReload="true"/></Field>
+		</ConfigUI>
+	</Action>
+	<Action id="setNumber" deviceFilter="self.mqttControl">
+		<Name>Number: Set Value</Name>
+		<CallbackMethod>actionSetNumber</CallbackMethod>
+		<ConfigUI>
+			<Field id="value" type="textfield"><Label>Value:</Label></Field>
+		</ConfigUI>
+	</Action>
+	<Action id="selectOption" deviceFilter="self.mqttControl">
+		<Name>Select: Choose Option</Name>
+		<CallbackMethod>actionSelectOption</CallbackMethod>
+		<ConfigUI>
+			<Field id="option" type="menu"><Label>Option:</Label><List class="self" method="optionList" dynamicReload="true"/></Field>
+		</ConfigUI>
+	</Action>
+	<Action id="setText" deviceFilter="self.mqttControl">
+		<Name>Text: Set Value</Name>
+		<CallbackMethod>actionSetText</CallbackMethod>
+		<ConfigUI>
+			<Field id="text" type="textfield"><Label>Text:</Label></Field>
+		</ConfigUI>
+	</Action>
+	<Action id="z2mPermitJoin" deviceFilter="self.mqttZ2MBridge">
+		<Name>Zigbee: Open Pairing (Permit Join)</Name>
+		<CallbackMethod>actionZ2MPermitJoin</CallbackMethod>
+		<ConfigUI>
+			<Field id="seconds" type="textfield" defaultValue="254"><Label>Seconds:</Label></Field>
+			<Field id="secNote" type="label" fontSize="small" fontColor="darkgray"><Label>1-254 seconds. Use 0 to close pairing.</Label></Field>
+		</ConfigUI>
+	</Action>
+	<Action id="z2mRename" deviceFilter="self.mqttZ2MBridge">
+		<Name>Zigbee: Rename Device</Name>
+		<CallbackMethod>actionZ2MRename</CallbackMethod>
+		<ConfigUI>
+			<Field id="zigbeeDevice" type="menu"><Label>Zigbee Device:</Label><List class="self" method="z2mDeviceList"/></Field>
+			<Field id="newName" type="textfield"><Label>New Name:</Label></Field>
+		</ConfigUI>
+	</Action>
+	<Action id="z2mRemove" deviceFilter="self.mqttZ2MBridge">
+		<Name>Zigbee: Remove Device From Network</Name>
+		<CallbackMethod>actionZ2MRemove</CallbackMethod>
+		<ConfigUI>
+			<Field id="zigbeeDevice" type="menu"><Label>Zigbee Device:</Label><List class="self" method="z2mDeviceList"/></Field>
+			<Field id="force" type="checkbox" defaultValue="false"><Label>Force Remove:</Label></Field>
+		</ConfigUI>
+	</Action>
+	<Action id="z2mRestart" deviceFilter="self.mqttZ2MBridge">
+		<Name>Zigbee: Restart Zigbee2MQTT</Name>
+		<CallbackMethod>actionZ2MRestart</CallbackMethod>
+	</Action>
+	<Action id="z2mBackup" deviceFilter="self.mqttZ2MBridge">
+		<Name>Zigbee: Back Up Zigbee2MQTT Now</Name>
+		<CallbackMethod>actionZ2MBackup</CallbackMethod>
+	</Action>
+	<Action id="setWhite" deviceFilter="self.mqttDimmer">
+		<Name>Set White Level / Temperature</Name>
+		<CallbackMethod>actionSetWhite</CallbackMethod>
+		<ConfigUI>
+			<Field id="setLevel" type="checkbox" defaultValue="true"><Label>White Level:</Label><Description>Set brightness</Description></Field>
+			<Field id="level" type="textfield" defaultValue="100" visibleBindingId="setLevel" visibleBindingValue="true"><Label>Percent:</Label></Field>
+			<Field id="setTemp" type="checkbox" defaultValue="true"><Label>White Temperature:</Label><Description>Set colour temperature</Description></Field>
+			<Field id="kelvin" type="textfield" defaultValue="3500" visibleBindingId="setTemp" visibleBindingValue="true"><Label>Kelvin:</Label></Field>
+			<Field id="whiteNote" type="label" fontSize="small" fontColor="darkgray"><Label>Sent as a single command so the bulb changes once.</Label></Field>
+		</ConfigUI>
+	</Action>
+	<Action id="z2mFirmwareCheck" deviceFilter="self.mqttZ2MBridge">
+		<Name>Zigbee: Check for Firmware Updates</Name>
+		<CallbackMethod>actionZ2MFirmwareCheck</CallbackMethod>
+		<ConfigUI>
+			<Field id="zigbeeDevice" type="menu" defaultValue=""><Label>Zigbee Device:</Label><List class="self" method="firmwareCheckList" dynamicReload="true"/></Field>
+		</ConfigUI>
+	</Action>
+	<Action id="z2mFirmwareInstall" deviceFilter="self.mqttZ2MBridge">
+		<Name>Zigbee: Install Firmware Update</Name>
+		<CallbackMethod>actionZ2MFirmwareInstall</CallbackMethod>
+		<ConfigUI>
+			<Field id="zigbeeDevice" type="menu"><Label>Zigbee Device:</Label><List class="self" method="firmwareInstallList" dynamicReload="true"/></Field>
+			<Field id="confirm" type="checkbox" defaultValue="false"><Label>I understand:</Label><Description>The update can take up to an hour and the device may be unavailable meanwhile</Description></Field>
+		</ConfigUI>
+	</Action>
+</Actions>
